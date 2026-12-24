@@ -115,8 +115,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .bottone:hover { background: var(--lancetta); color: #1b1208; }
 .temi { padding: 0; list-style: none; font-size: 20px; }
-.temi li { padding-block: 11px; border-bottom: 1px solid var(--linea); }
-.temi li:first-child { padding-top: 0; }
+.temi li { border-bottom: 1px solid var(--linea); }
+.temi a { display: block; padding-block: 11px; text-decoration: none; }
+.temi a:hover { text-decoration: underline; }
+.temi li:first-child a { padding-top: 0; }
 
 .testo {
   width: min(100% - 2 * var(--lato), 660px);
