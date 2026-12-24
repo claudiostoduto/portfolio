@@ -1,0 +1,140 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* I colori vengono dal ritratto: il blu degli occhiali e la parete. */
+:root {
+  color-scheme: light dark;
+  --fondo: light-dark(#ffffff, #10151f);
+  --testo: light-dark(#1b2740, #eef0f4);
+  --tenue: light-dark(#5a647a, #a7b0c2);
+  --linea: light-dark(#d9dde5, #303a4e);
+  --blu: light-dark(#1f2c47, #1a2438);
+  --parete: light-dark(#d8c99c, #b9a878);
+  --lancetta: #ff5a36;
+  --lato: max(5vw, 20px);
+  --largo: 1160px;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--testo);
+  font: 18px/1.6 "Instrument Sans", system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font-weight: 600; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 72px); }
+h2 { font-size: clamp(36px, 5vw, 60px); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--lancetta); outline-offset: 4px; border-radius: 2px; }
+
+.salta { position: absolute; left: -999px; }
+.salta:focus { left: 16px; top: 16px; z-index: 1; padding: 8px 14px; background: var(--fondo); }
+
+.testata, .piede, .apertura, .blog, .dentro {
+  width: min(100% - 2 * var(--lato), var(--largo));
+  margin-inline: auto;
+}
+.testata, .piede {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-block: 18px;
+  font-size: 16px;
+}
+.testata a { display: inline-block; padding-block: 10px; text-decoration: none; }
+.testata nav { display: flex; gap: clamp(16px, 3vw, 32px); }
+.testata nav a:hover, .testata [aria-current] { text-decoration: underline; }
+.nome { font-weight: 600; }
+
+.link { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 0; list-style: none; }
+.link a { display: inline-block; padding-block: 8px; }
+
+.apertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 96px);
+  padding-block: clamp(24px, 5vw, 72px) clamp(56px, 8vw, 112px);
+}
+.apertura img { width: 100%; border-radius: 50%; }
+.intro { max-width: 32em; margin-block: 24px 20px; font-size: clamp(18px, 1.8vw, 21px); }
+
+.chrono { background: var(--blu); color: #f3f4f7; overflow: clip; }
+.dentro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 6vw, 96px);
+}
+.racconto { align-self: center; padding-block: clamp(56px, 7vw, 96px) 40px; }
+.racconto p { max-width: 30em; margin-block: 20px 16px; }
+.video { padding-bottom: clamp(56px, 7vw, 96px); }
+.video h3 { margin-bottom: 14px; font-size: 18px; font-weight: 600; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: #0c1220; }
+
+/* L'orologio attraversa tutta la fascia, come al polso. */
+.orologio { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; width: 100%; height: 100%; overflow: visible; }
+.cinturino { fill: var(--parete); }
+.cucitura { fill: none; stroke: #fff; stroke-opacity: .6; stroke-dasharray: 5 4; }
+.cassa { fill: #c9ced8; }
+.lunetta { fill: #8f98a8; }
+.quadrante { fill: #fbfbf9; }
+.indici path { stroke: #1f2c47; stroke-width: 1; }
+.indici .ora { stroke-width: 4; }
+.lancetta { stroke: #1f2c47; stroke-width: 7; stroke-linecap: round; }
+.minuti { stroke-width: 5; }
+.secondi { stroke: var(--lancetta); stroke-width: 1.8; stroke-linecap: round; }
+.perno { fill: var(--lancetta); }
+
+.blog {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px clamp(28px, 6vw, 96px);
+  padding-block: clamp(56px, 8vw, 112px);
+}
+.blog p { max-width: 30em; margin-top: 20px; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.bottone {
+  padding: 11px 22px;
+  border-radius: 99px;
+  background: var(--testo);
+  color: var(--fondo);
+  font-weight: 600;
+  text-decoration: none;
+}
+.bottone:hover { background: var(--lancetta); color: #1b1208; }
+.temi { padding: 0; list-style: none; font-size: 20px; }
+.temi li { padding-block: 11px; border-bottom: 1px solid var(--linea); }
+.temi li:first-child { padding-top: 0; }
+
+.testo {
+  width: min(100% - 2 * var(--lato), 660px);
+  margin-inline: auto;
+  padding-block: clamp(32px, 6vw, 80px) clamp(64px, 9vw, 120px);
+}
+.testo h1 { margin-bottom: 36px; }
+.testo h2 { margin-top: 48px; font-size: 28px; }
+.testo p { margin-top: 18px; }
+
+.piede { border-top: 1px solid var(--linea); padding-block: 24px 36px; color: var(--tenue); }
+
+@media (max-width: 680px) {
+  .apertura, .blog { grid-template-columns: minmax(0, 1fr); }
+  .apertura picture { order: -1; width: min(62%, 260px); }
+  .dentro { display: block; }
+  .orologio { height: auto; max-height: 440px; overflow: hidden; }
+  .racconto { padding-bottom: 32px; }
+  .video { padding-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
