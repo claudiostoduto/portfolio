@@ -1,58 +1,36 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
-
-  <head>
-    <!-- General meta -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    {% if page.indexing == false %}
-      <meta name="robots" content="noindex">
-    {% endif %}
-
-    {% if page.collectionpage %}
-      {% seo title=false %}
-
-      {% assign collectiondata = site.collections | where: "label", page.collectionpage | first %}
-      <title>{{ collectiondata.title }} - {{ site.title }}</title>
-      <meta property="og:title" content="{{ collectiondata.title }}">
-      <meta name="description" content="{{ collectiondata.description }}">
-      <meta property="og:description" content="{{ collectiondata.description }}">
-    {% else %}
-      {% seo %}
-    {% endif %}
-    {% if site.fonts.preconnect_urls %}
-      {% for url in site.fonts.preconnect_urls %}
-        <link rel="preconnect" href="{{ url }}" crossorigin />
-      {% endfor %}
-    {% endif %}
-
-    <link rel="manifest" href="{{ "/manifest.json" | relative_url }}">
-    <meta name="theme-color" content="{{ site.manifest.theme_color | default: '#242e2b' }}"/>
-
-    {% if site.css_inline == true %}
-      {% include site-styles.html %}
-    {% else %}
-      <link rel="stylesheet" href="{{ "/assets/styles.css" | relative_url }}">
-    {% endif %}
-
-    {% if site.favicons or site.avatarurl %}{% include site-favicons.html %}{% endif %}
-
-    {% if site.google_analytics %}{% include site-analytics.html %}{% endif %}
-
-    {% include site-fonts.html %}
-
-    {% include site-before-start.html %}
-  </head>
-
-  <body class="layout-{{ page.layout }}{% if page.title %}  {{ page.title | slugify }}{% endif %}">
-    {% include site-icons.svg %}
-
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% seo %}
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10151f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icon-32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/icon-192.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/icon-180.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="nomar.in" href="{{ site.blog_feed }}">
+  <link rel="preload" href="{{ '/assets/fonts/instrument-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/sito.css' | relative_url }}">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <a class="nome" href="{{ '/' | relative_url }}">Mr. Claus</a>
+    <nav aria-label="Principale">
+      <a href="{{ '/#chronodaddy' | relative_url }}">Chronodaddy</a>
+      <a href="{{ '/#blog' | relative_url }}">Blog</a>
+      <a href="{{ '/chi-sono/' | relative_url }}"{% if page.url == '/chi-sono/' %} aria-current="page"{% endif %}>Chi sono</a>
+    </nav>
+  </header>
+  <main id="contenuto">
     {{ content }}
-
-    {% if site.service_worker != false %}{% include site-sw.html %}{% endif %}
-
-    {% include site-before-end.html %}
-  </body>
-
+  </main>
+  <footer class="piede">
+    <span>Mr. Claus</span>
+    {% include link.html lista=site.social_personali %}
+  </footer>
+</body>
 </html>

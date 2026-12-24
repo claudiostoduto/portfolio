@@ -1,0 +1,8 @@
+<ul class="link">
+  {%- for l in include.lista %}
+  <li><a href="{{ l.url }}">{{ l.nome }}</a></li>
+  {%- endfor %}
+  {%- if include.feed %}
+  <li><a href="{{ include.feed }}">RSS</a></li>
+  {%- endif %}
+</ul>

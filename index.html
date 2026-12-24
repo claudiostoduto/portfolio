@@ -1,0 +1,45 @@
+---
+---
+<section class="apertura">
+  <div>
+    <h1>Ciao, sono Mr. Claus.</h1>
+    <p class="intro">Ex giornalista, ex podcaster in pensione. Oggi racconto orologi con <a href="#chronodaddy">Chronodaddy</a> e scrivo su <a href="#blog">nomar.in</a>, per passione e senza rincorrere algoritmi.</p>
+    {% include link.html lista=site.social_personali %}
+  </div>
+  <picture>
+    <source srcset="{{ '/assets/img/mr-claus.webp' | relative_url }}" type="image/webp">
+    <img src="{{ '/assets/img/mr-claus.jpg' | relative_url }}" width="765" height="765" alt="Ritratto illustrato di Mr. Claus, con barba e occhiali blu">
+  </picture>
+</section>
+
+<section class="chrono" id="chronodaddy">
+  <div class="dentro">
+    <div class="racconto">
+      <h2>Chronodaddy</h2>
+      <p>Un papà appassionato di orologi che racconta segnatempo, storie e ossessioni. Orologi vissuti, scelti, portati. Non solo mostrati.</p>
+      {% include link.html lista=site.social_chronodaddy %}
+    </div>
+    {% include orologio.html %}
+    <div class="video">
+      <h3>Ultimi video</h3>
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={{ site.playlist_chronodaddy }}" title="Gli ultimi video di Chronodaddy" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div>
+    <h2>nomar.in</h2>
+    <p>Il mio blog. Tecnologia, finanza personale e corsa, raccontate per esperienza. Nessuna strategia editoriale.</p>
+    <p class="azioni"><a class="bottone" href="{{ site.blog_url }}">Leggi il blog</a> <a href="{{ site.blog_feed }}">Feed RSS</a></p>
+  </div>
+  <ul class="temi" aria-label="Di cosa scrivo">
+    <li><a href="{{ site.blog_url }}/categories/#tecnologia">Tecnologia</a></li>
+    <li><a href="{{ site.blog_url }}/categories/#finanza">Finanza</a></li>
+    <li><a href="{{ site.blog_url }}/categories/#running">Running</a></li>
+    <li><a href="{{ site.blog_url }}/categories/#libri">Libri</a></li>
+    <li><a href="{{ site.blog_url }}/categories/#crescita-personale">Crescita personale</a></li>
+    <li><a href="{{ site.blog_url }}/categories/#viaggi">Viaggi</a></li>
+  </ul>
+</section>
+<script src="{{ '/assets/js/orologio.js' | relative_url }}" defer></script>

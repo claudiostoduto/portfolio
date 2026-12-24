@@ -1,0 +1,23 @@
+<svg class="orologio" viewBox="-120 -170 240 340" role="img" aria-label="Orologio da polso che segna l'ora attuale">
+  <path class="cinturino" d="M-46-600H46V-170L52-84H-52L-46-170ZM-46 600H46V170L52 84H-52L-46 170Z"/>
+  <path class="cucitura" d="M-39-600V-170L-44-92M39-600V-170L44-92M-39 600V170L-44 92M39 600V170L44 92"/>
+  <rect class="cassa" x="98" y="-11" width="16" height="22" rx="4"/>
+  <circle class="cassa" r="102"/>
+  <circle class="lunetta" r="93"/>
+  <circle class="quadrante" r="88"/>
+  <g class="indici">
+    {%- for i in (0..59) %}{% assign gradi = i | times: 6 %}{% assign resto = i | modulo: 5 %}
+    {%- if i == 0 %}
+    <path class="ora" d="M-5-80V-60M5-80V-60"/>
+    {%- elsif resto == 0 %}
+    <path class="ora" d="M0-80V-62" transform="rotate({{ gradi }})"/>
+    {%- else %}
+    <path d="M0-80V-75" transform="rotate({{ gradi }})"/>
+    {%- endif %}{% endfor %}
+  </g>
+  <!-- 10:10, finché lo script non mette l'ora vera -->
+  <path class="lancetta" id="ore" d="M0 12V-44" transform="rotate(305)"/>
+  <path class="lancetta minuti" id="minuti" d="M0 14V-68" transform="rotate(60)"/>
+  <path class="secondi" id="secondi" d="M0 22V-74" transform="rotate(210)"/>
+  <circle class="perno" r="4.5"/>
+</svg>
