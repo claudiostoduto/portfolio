@@ -120,6 +120,16 @@ a:hover { text-decoration-thickness: 2px; }
 .temi a:hover { text-decoration: underline; }
 .temi li:first-child a { padding-top: 0; }
 
+/* Colori e disegno di vogliosolorisparmiare.it, uguali di giorno e di notte. */
+.risparmio { background: #ffcf1f; color: #1b1712; }
+.risparmio .dentro { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; padding-top: clamp(48px, 6vw, 80px); }
+.risparmio .dentro > div { align-self: center; padding-bottom: clamp(48px, 6vw, 80px); }
+.risparmio p { max-width: 30em; margin-top: 20px; }
+.risparmio .bottone { background: #1b1712; color: #fff; }
+.risparmio .bottone:hover { background: #c8201a; }
+.risparmio :focus-visible { outline-color: #1b1712; }
+.disegno { display: block; width: 100%; }
+
 .testo {
   width: min(100% - 2 * var(--lato), 660px);
   margin-inline: auto;
@@ -129,12 +139,14 @@ a:hover { text-decoration-thickness: 2px; }
 .testo h2 { margin-top: 48px; font-size: 28px; }
 .testo p { margin-top: 18px; }
 
-.piede { border-top: 1px solid var(--linea); padding-block: 24px 36px; color: var(--tenue); }
+.piede { padding-block: 24px 36px; color: var(--tenue); }
 
 @media (max-width: 680px) {
   .apertura, .blog { grid-template-columns: minmax(0, 1fr); }
   .apertura picture { order: -1; width: min(62%, 260px); }
   .dentro { display: block; }
+  .risparmio .dentro > div { padding-bottom: 32px; }
+  .disegno { max-width: 340px; margin-inline: auto; }
   .orologio { height: auto; max-height: 440px; overflow: hidden; }
   .racconto { padding-bottom: 32px; }
   .video { padding-top: 48px; }

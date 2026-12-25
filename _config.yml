@@ -22,10 +22,12 @@ social:
     - https://instagram.com/mrclaus_xyz
     - https://t.me/mrclaus_xyz
     - https://nomar.in
+    - https://vogliosolorisparmiare.it
 
 # Link mostrati nel sito
 blog_url: https://nomar.in
 blog_feed: https://nomar.in/atom.xml
+risparmio_url: https://vogliosolorisparmiare.it
 social_personali:
   - { nome: X, url: "https://twitter.com/mrclaus_xyz" }
   - { nome: Instagram, url: "https://instagram.com/mrclaus_xyz" }
