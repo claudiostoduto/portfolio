@@ -13,7 +13,7 @@
   <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="nomar.in" href="{{ site.blog_feed }}">
   <link rel="preload" href="{{ '/assets/fonts/instrument-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/sito.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/sito.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <a class="salta" href="#contenuto">Vai al contenuto</a>
